@@ -13,7 +13,7 @@ const program = new Command()
 program
 	.name("osce-seace-cli")
 	.description("Agent-first CLI for public OSCE/SEACE procurement checks")
-	.version(pkg.version, "-V, --cli-version", "print the CLI version")
+	.version(pkg.version, "-V, --version", "print the CLI version")
 	.option("--json", "force machine-readable JSON output (auto when stdout is not a TTY)")
 	.option("--dry-run", "validate without calling upstream")
 	.option("--fields <csv>", "comma-separated whitelist of top-level keys")
