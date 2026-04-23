@@ -1,0 +1,13 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaceAuditEntry",
+	"type": "object",
+	"required": ["at", "command", "status", "source", "requestId"],
+	"properties": {
+		"at": { "type": "string" },
+		"command": { "type": "string" },
+		"status": { "type": "string" },
+		"source": { "type": "string" },
+		"requestId": { "type": "string" }
+	}
+}

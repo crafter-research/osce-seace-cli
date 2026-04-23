@@ -1,0 +1,16 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaceProcedureSearchResult",
+	"type": "object",
+	"required": ["ok", "status", "query", "procedures", "provenance", "meta"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": { "type": "string" },
+		"query": { "type": "object" },
+		"procedures": { "type": "array" },
+		"portal": { "type": ["object", "null"] },
+		"provenance": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

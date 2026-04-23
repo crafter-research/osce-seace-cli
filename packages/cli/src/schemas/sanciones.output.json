@@ -1,0 +1,37 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaceSanctionSearchResult",
+	"type": "object",
+	"required": ["ok", "status", "query", "risk", "sanctions", "provenance", "meta"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": ["found", "clear", "would-query", "needs-recon", "source_unavailable"]
+		},
+		"query": { "type": "object" },
+		"risk": { "type": "object" },
+		"sanctions": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": { "type": ["string", "null"] },
+					"proveedor": { "type": "object" },
+					"tipo": { "type": ["string", "null"] },
+					"estado": { "type": ["string", "null"] },
+					"inicio": { "type": ["string", "null"] },
+					"fin": { "type": ["string", "null"] },
+					"resolucion": { "type": ["string", "null"] },
+					"motivo": { "type": ["string", "null"] },
+					"monto": { "type": ["number", "null"] },
+					"sourceDocumentUrl": { "type": ["string", "null"] },
+					"raw": { "type": "object" }
+				}
+			}
+		},
+		"provenance": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

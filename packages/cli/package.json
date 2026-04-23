@@ -1,0 +1,51 @@
+{
+	"name": "@crafter/osce-seace-cli",
+	"version": "0.1.0",
+	"description": "Agent-first CLI for public OSCE/SEACE procurement checks",
+	"type": "module",
+	"license": "MIT",
+	"module": "bin/osce-seace.ts",
+	"homepage": "https://github.com/crafter-station/osce-seace-cli",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/crafter-station/osce-seace-cli",
+		"directory": "packages/cli"
+	},
+	"keywords": [
+		"osce",
+		"seace",
+		"oece",
+		"peru",
+		"procurement",
+		"cli",
+		"agent",
+		"compliance"
+	],
+	"bin": {
+		"osce-seace-cli": "bin/osce-seace.ts"
+	},
+	"scripts": {
+		"dev": "bun run bin/osce-seace.ts",
+		"check": "biome check .",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@clack/prompts": "^1.1.0",
+		"commander": "^14.0.0",
+		"picocolors": "^1.1.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.0",
+		"@types/bun": "latest",
+		"typescript": "^5.6.0"
+	},
+	"files": [
+		"bin",
+		"src",
+		"schemas",
+		"skills",
+		"CONTEXT.md",
+		"RESEARCH.md",
+		"README.md"
+	]
+}

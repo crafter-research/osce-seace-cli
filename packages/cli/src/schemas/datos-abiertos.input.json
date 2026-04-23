@@ -1,0 +1,15 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaceOpenDataSyncInput",
+	"type": "object",
+	"required": ["dataset"],
+	"properties": {
+		"dataset": {
+			"type": "string",
+			"enum": ["procedimientos", "ordenes", "contratos", "sanciones"]
+		},
+		"cacheDir": { "type": "string" },
+		"force": { "type": "boolean" },
+		"dryRun": { "type": "boolean" }
+	}
+}

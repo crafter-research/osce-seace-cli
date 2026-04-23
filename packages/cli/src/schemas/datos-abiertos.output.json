@@ -1,0 +1,14 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SeaceOpenDataSyncResult",
+	"type": "object",
+	"required": ["ok", "status", "dataset", "cache", "meta"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": { "type": "string", "enum": ["would-download", "downloaded", "needs-recon"] },
+		"dataset": { "type": "object" },
+		"cache": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}
