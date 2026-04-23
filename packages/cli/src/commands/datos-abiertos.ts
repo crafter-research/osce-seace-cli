@@ -23,11 +23,21 @@ export function datosCommand(): Command {
 				const flags = parseGlobalFlags(command.optsWithGlobals())
 				const spin = p.spinner()
 				try {
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.start("Syncing open-data dataset")
 					}
 					const result = await syncOpenData({ ...opts, dryRun: flags.dryRun })
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.stop("Open-data sync complete")
 					}
 					writeAudit({
@@ -53,7 +63,12 @@ export function datosCommand(): Command {
 						flags,
 					)
 				} catch (err) {
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun)
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					)
 						spin.stop("Sync failed")
 					const mapped = mapError(err)
 					reportError(mapped, flags)

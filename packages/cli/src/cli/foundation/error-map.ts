@@ -66,8 +66,10 @@ export const OSCE_ERRORS: ErrorMap = {
 export function mapError(err: unknown, errors: ErrorMap = OSCE_ERRORS): AppError {
 	if (err instanceof AppError) return err
 	const code = extractCode(err)
-	if (code && errors[code]) return new AppError(code, errors[code], err)
 	const message = err instanceof Error ? err.message : String(err)
+	if (code && errors[code]) {
+		return new AppError(code, { ...errors[code], human: message || errors[code].human }, err)
+	}
 	return new AppError("UNKNOWN", { name: "UnknownError", human: message }, err)
 }
 

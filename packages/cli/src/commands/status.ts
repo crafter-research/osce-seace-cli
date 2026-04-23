@@ -17,9 +17,11 @@ export function statusCommand(): Command {
 			const flags = parseGlobalFlags(cmd.optsWithGlobals())
 			const spin = p.spinner()
 			try {
-				if (detectMode(flags) === "human" && !flags.quiet) spin.start("Checking public sources")
+				if (process.stdout.isTTY && detectMode(flags) === "human" && !flags.quiet)
+					spin.start("Checking public sources")
 				const result = await checkStatus()
-				if (detectMode(flags) === "human" && !flags.quiet) spin.stop("Sources checked")
+				if (process.stdout.isTTY && detectMode(flags) === "human" && !flags.quiet)
+					spin.stop("Sources checked")
 				const output = selectFields(result, flags.fields)
 				emit(output, flags, renderStatus)
 				emitNextSteps(
@@ -37,7 +39,8 @@ export function statusCommand(): Command {
 					flags,
 				)
 			} catch (err) {
-				if (detectMode(flags) === "human" && !flags.quiet) spin.stop("Check failed")
+				if (process.stdout.isTTY && detectMode(flags) === "human" && !flags.quiet)
+					spin.stop("Check failed")
 				const mapped = mapError(err)
 				reportError(mapped, flags)
 				process.exitCode = mapped.exitCode

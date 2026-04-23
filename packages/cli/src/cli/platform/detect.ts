@@ -8,6 +8,7 @@ export type OutputMode = "human" | "json"
 export type EmitOptions = {
 	json?: boolean
 	quiet?: boolean
+	output?: string
 }
 
 export function isWsl(): boolean {
@@ -56,6 +57,8 @@ export function hasCommand(cmd: string): boolean {
 
 export function detectMode(opts: EmitOptions = {}): OutputMode {
 	if (opts.json === true) return "json"
+	if (opts.output === "json" || opts.output === "ndjson") return "json"
+	if (opts.output === "table" || opts.output === "pretty") return "human"
 	if (process.env.NO_JSON === "1") return "human"
 	if (!process.stdout.isTTY) return "json"
 	return "human"

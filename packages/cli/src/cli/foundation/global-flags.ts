@@ -6,6 +6,7 @@ export type GlobalFlags = {
 	quiet: boolean
 	verbose: boolean
 	fields: string | undefined
+	output: string | undefined
 	source: string | undefined
 	limit: number | undefined
 	page: number | undefined
@@ -20,6 +21,7 @@ export function parseGlobalFlags(raw: Record<string, unknown> = {}): GlobalFlags
 		quiet: Boolean(raw.quiet ?? raw.q ?? false),
 		verbose: Boolean(raw.verbose ?? raw.v ?? false),
 		fields: typeof raw.fields === "string" ? raw.fields : undefined,
+		output: typeof raw.output === "string" ? raw.output : undefined,
 		source: typeof raw.source === "string" ? raw.source : undefined,
 		limit: typeof raw.limit === "number" ? raw.limit : undefined,
 		page: typeof raw.page === "number" ? raw.page : undefined,
@@ -30,6 +32,7 @@ export function getGlobalFlagDefs() {
 	return [
 		{ flag: "--json", description: "Emit JSON output for agents" },
 		{ flag: "--dry-run", description: "Validate without calling upstream" },
+		{ flag: "--output <format>", description: "Output format: json, ndjson, table, pretty" },
 		{ flag: "--fields <csv>", description: "Return only selected top-level fields" },
 		{ flag: "--source <source>", description: "Source strategy: auto, portal, open-data" },
 		{ flag: "--limit <n>", description: "Maximum rows to return" },

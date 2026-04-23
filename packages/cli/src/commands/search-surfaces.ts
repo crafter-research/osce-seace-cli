@@ -36,11 +36,21 @@ function searchCommand(kind: "procedimientos" | "ordenes", description: string):
 				const input = mergeParams({ ...opts, ...flags }, params)
 				const spin = p.spinner()
 				try {
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.start("Inspecting public SEACE search surface")
 					}
 					const result = await inspectSearchSurface(kind, input)
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.stop("Search surface inspected")
 					}
 					emit(selectFields(result, flags.fields), flags, renderPortalSearch)
@@ -59,7 +69,12 @@ function searchCommand(kind: "procedimientos" | "ordenes", description: string):
 						flags,
 					)
 				} catch (err) {
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun)
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					)
 						spin.stop("Inspection failed")
 					const mapped = mapError(err)
 					reportError(mapped, flags)

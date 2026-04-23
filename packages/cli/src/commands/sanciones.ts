@@ -32,11 +32,21 @@ export function sancionesCommand(): Command {
 				const spin = p.spinner()
 				try {
 					requireTrust("read-only")
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.start("Reading official sanctions CSV")
 					}
 					const result = await searchSanctions(input)
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun) {
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					) {
 						spin.stop("Sanctions search complete")
 					}
 					writeAudit({
@@ -62,7 +72,12 @@ export function sancionesCommand(): Command {
 						flags,
 					)
 				} catch (err) {
-					if (detectMode(flags) === "human" && !flags.quiet && !flags.dryRun)
+					if (
+						process.stdout.isTTY &&
+						detectMode(flags) === "human" &&
+						!flags.quiet &&
+						!flags.dryRun
+					)
 						spin.stop("Search failed")
 					const mapped = mapError(err)
 					reportError(mapped, flags)
