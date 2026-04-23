@@ -17,6 +17,16 @@ const resources = [
 	"datos-abiertos",
 	"audit-entry",
 ] as const
+const aliases: Record<string, (typeof resources)[number]> = {
+	procedimiento: "procedimientos",
+	orden: "ordenes",
+	sancion: "sanciones",
+	sanciones: "sanciones",
+	datos: "datos-abiertos",
+	"datos-abiertos": "datos-abiertos",
+	opendata: "datos-abiertos",
+	audit: "audit-entry",
+}
 
 export function schemaCommand(): Command {
 	return new Command("schema")
@@ -25,17 +35,19 @@ export function schemaCommand(): Command {
 		.action((resource: string, _, cmd) => {
 			const flags = parseGlobalFlags(cmd.optsWithGlobals())
 			try {
-				if (!resources.includes(resource as (typeof resources)[number])) {
+				const entity = resolveResource(resource)
+				if (!entity) {
 					throw Object.assign(new Error(`Unknown schema: ${resource}`), { code: "VALIDATION" })
 				}
-				const inputPath = join(schemasDir, `${resource}.input.json`)
-				const outputPath = join(schemasDir, `${resource}.output.json`)
+				const inputPath = join(schemasDir, `${entity}.input.json`)
+				const outputPath = join(schemasDir, `${entity}.output.json`)
 				const result = {
 					ok: true,
-					entity: resource,
+					entity,
+					aliasOf: entity === resource ? null : resource,
 					version: "0.1.0",
-					inputSchemaPath: `schemas/${resource}.input.json`,
-					outputSchemaPath: `schemas/${resource}.output.json`,
+					inputSchemaPath: `schemas/${entity}.input.json`,
+					outputSchemaPath: `schemas/${entity}.output.json`,
 					trust: "read-only",
 					input: JSON.parse(readFileSync(inputPath, "utf8")),
 					output: JSON.parse(readFileSync(outputPath, "utf8")),
@@ -44,7 +56,7 @@ export function schemaCommand(): Command {
 				emitNextSteps(
 					[
 						{
-							command: `osce-seace-cli ${resource === "sanciones" ? "sanciones search --ruc <ruc>" : "status"}`,
+							command: `osce-seace-cli ${entity === "sanciones" ? "sanciones search --ruc <ruc>" : "status"}`,
 							description: "run a compatible command",
 						},
 					],
@@ -56,6 +68,13 @@ export function schemaCommand(): Command {
 				process.exitCode = mapped.exitCode
 			}
 		})
+}
+
+function resolveResource(resource: string): (typeof resources)[number] | null {
+	if (resources.includes(resource as (typeof resources)[number])) {
+		return resource as (typeof resources)[number]
+	}
+	return aliases[resource] ?? null
 }
 
 function renderSchema(value: unknown): void {
